@@ -992,7 +992,7 @@
             const itemsSummary = state.cart.map(i => `• ${i.qty}x ${i.name} (${naira(i.price * i.qty)})`).join('\n');
             const waMessage = `Hello Prime Bites! New Order ${ticketId}\n\n${itemsSummary}\n\nZone: ${state.zone}\nSlot: ${state.slot}\nAddress: ${address}\nPayment: ${state.paymentMethod}\nTotal: ${naira(total)}\n\nCustomer: ${name} (${phone})`;
 
-            const waUrl = `https://wa.me/2348000000000?text=${encodeURIComponent(waMessage)}`;
+            const waUrl = `https://wa.me/2348078986790?text=${encodeURIComponent(waMessage)}`;
 
             openModal(
                 'Order Confirmed!',
