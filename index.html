@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pryme Bite — RSU Campus & Port Harcourt Delivery</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            200: '#fed7aa',
+                            300: '#fdba74',
+                            400: '#fb923c',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                            800: '#9a3412',
+                            900: '#7c2d12',
+                        },
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        /* Custom scrollbar hiding for horizontal category pills */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Smooth fade-in animation for tab switches */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+
+        /* Custom range slider styling */
+        input[type="range"] {
+            accent-color: #ea580c;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 font-sans antialiased pb-24 md:pb-12">
+
+    <!-- TOP HEADER (Sticky) -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('order')">
+                <div
+                    class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-amber-500 flex items-center justify-center text-white shadow-md shadow-brand-500/20">
+                    <i data-lucide="flame" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-extrabold tracking-tight text-slate-900 leading-none">Pryme Bite</h1>
+                    <p class="text-[11px] font-medium text-slate-500 mt-0.5">RSU Campus &amp; Port Harcourt Delivery</p>
+                </div>
+            </div>
+
+            <!-- Desktop Navigation Tabs -->
+            <nav class="hidden md:flex items-center bg-slate-100 p-1 rounded-xl">
+                <button data-tab="order" onclick="switchTab('order')"
+                    class="nav-tab-desktop px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 bg-white text-brand-600 shadow-sm">
+                    <i data-lucide="utensils" class="w-4 h-4"></i> Order Now
+                </button>
+                <button data-tab="plans" onclick="switchTab('plans')"
+                    class="nav-tab-desktop px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 text-slate-600 hover:text-slate-900">
+                    <i data-lucide="calendar-check" class="w-4 h-4"></i> Meal Plans
+                </button>
+                <button data-tab="b2b" onclick="switchTab('b2b')"
+                    class="nav-tab-desktop px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 text-slate-600 hover:text-slate-900">
+                    <i data-lucide="building-2" class="w-4 h-4"></i> Corporate B2B
+                </button>
+                <button data-tab="cart" onclick="switchTab('cart')"
+                    class="nav-tab-desktop px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 text-slate-600 hover:text-slate-900 relative">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i> Cart
+                    <span
+                        class="cart-badge hidden ml-1 px-1.5 py-0.5 text-[10px] font-bold bg-brand-600 text-white rounded-full">0</span>
+                </button>
+            </nav>
+
+            <!-- Live Delivery Zone Pill (Desktop) -->
+            <div
+                class="hidden lg:flex items-center gap-2 text-xs font-medium bg-brand-50 text-brand-700 px-3 py-1.5 rounded-full border border-brand-200">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                <span id="headerZoneLabel">RSU Campus (₦300)</span>
+            </div>
+
+            <!-- Mobile Quick Cart Icon -->
+            <button onclick="switchTab('cart')"
+                class="md:hidden relative p-2 rounded-xl bg-slate-100 text-slate-700 active:scale-95 transition">
+                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                <span
+                    class="cart-badge hidden absolute -top-1 -right-1 w-5 h-5 flex items-center justify-center text-[10px] font-bold bg-brand-600 text-white rounded-full shadow">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-5">
+
+        <!-- ==================== TAB 1: ORDER NOW ==================== -->
+        <section id="tab-order" class="tab-section animate-fade-in">
+            <!-- Delivery Zone & Slot Control Bar -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm mb-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Hostel / Zone Dropdown -->
+                    <div>
+                        <label for="zoneSelect"
+                            class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5 flex items-center gap-1.5">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-600"></i> Delivery Zone / Hostel
+                        </label>
+                        <select id="zoneSelect" onchange="handleZoneChange()"
+                            class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-sm font-semibold rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                            <optgroup label="RSU Campus Hostels (₦300 Delivery)">
+                                <option value="Hostel B (RSU)" data-fee="300">Hostel B (RSU) — ₦300</option>
+                                <option value="Hostel C (RSU)" data-fee="300">Hostel C (RSU) — ₦300</option>
+                                <option value="Hostel F (RSU)" data-fee="300">Hostel F (RSU) — ₦300</option>
+                                <option value="Hostel H (RSU)" data-fee="300">Hostel H (RSU) — ₦300</option>
+                                <option value="Ndoki Hostel (RSU)" data-fee="300">Ndoki Hostel (RSU) — ₦300</option>
+                                <option value="Medical Hostel (RSU)" data-fee="300">Medical Hostel (RSU) — ₦300</option>
+                            </optgroup>
+                            <optgroup label="Off-Campus Nearby (₦600 Delivery)">
+                                <option value="Nkpolu-Oroworukwo" data-fee="600">Nkpolu-Oroworukwo — ₦600</option>
+                                <option value="Mile 3" data-fee="600">Mile 3 — ₦600</option>
+                                <option value="Eagle Island" data-fee="600">Eagle Island — ₦600</option>
+                                <option value="Agip Estate" data-fee="600">Agip Estate — ₦600</option>
+                            </optgroup>
+                            <optgroup label="Port Harcourt Business Hubs (₦1,200 Delivery)">
+                                <option value="GRA Phase 1–3" data-fee="1200">GRA Phase 1–3 — ₦1,200</option>
+                                <option value="Aba Road Corridor" data-fee="1200">Aba Road Corridor — ₦1,200</option>
+                                <option value="Trans-Amadi" data-fee="1200">Trans-Amadi — ₦1,200</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <!-- Batch Delivery Time Slot -->
+                    <div>
+                        <label for="slotSelect"
+                            class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5 flex items-center gap-1.5">
+                            <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-600"></i> Delivery Time Slot
+                        </label>
+                        <select id="slotSelect" onchange="handleSlotChange()"
+                            class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-sm font-semibold rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                            <option value="Express (35–45 mins)" data-discount="0">⚡ Express (35–45 mins) — Standard Fee
+                            </option>
+                            <option value="1:00 PM Batch (₦100 off)" data-discount="100">🍱 1:00 PM Lunch Batch — Save
+                                ₦100</option>
+                            <option value="6:00 PM Dinner Batch" data-discount="0">🌙 6:00 PM Dinner Batch — Standard
+                                Fee</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Promotional Hero Banner -->
+            <div
+                class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-brand-900 text-white p-5 sm:p-7 mb-6 shadow-md">
+                <div class="relative z-10 max-w-xl">
+                    <span
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-500/20 border border-brand-400/40 text-brand-200 text-xs font-semibold mb-3">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Fresh From Our Nkpolu Kitchen
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black tracking-tight mb-2">Hot Nigerian Meals, Delivered Fast.
+                    </h2>
+                    <p class="text-sm text-slate-300 mb-4">Skip the long hostel queues. Order single plates directly or
+                        save up to <strong class="text-amber-300">20%</strong> with our upfront student meal plans.</p>
+                    <button onclick="switchTab('plans')"
+                        class="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-600 text-white text-sm font-bold px-4 py-2.5 rounded-xl transition shadow-lg shadow-brand-500/30 active:scale-95">
+                        Explore Meal Plans <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div
+                    class="hidden sm:flex absolute right-6 top-1/2 -translate-y-1/2 w-36 h-36 rounded-full bg-brand-500/20 items-center justify-center border border-brand-400/20 text-7xl select-none">
+                    🍛
+                </div>
+            </div>
+
+            <!-- Category Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-5" id="categoryPills">
+                <button data-cat="All" onclick="filterCategory('All')"
+                    class="cat-pill whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold bg-brand-600 text-white shadow-sm transition">All</button>
+                <button data-cat="Rice Combos" onclick="filterCategory('Rice Combos')"
+                    class="cat-pill whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-brand-300 transition">Rice
+                    Combos</button>
+                <button data-cat="Grills & Shawarma" onclick="filterCategory('Grills & Shawarma')"
+                    class="cat-pill whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-brand-300 transition">Grills
+                    &amp; Shawarma</button>
+                <button data-cat="Pasta & Sides" onclick="filterCategory('Pasta & Sides')"
+                    class="cat-pill whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-brand-300 transition">Pasta
+                    &amp; Sides</button>
+                <button data-cat="Drinks" onclick="filterCategory('Drinks')"
+                    class="cat-pill whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-brand-300 transition">Drinks</button>
+            </div>
+
+            <!-- Menu Grid -->
+            <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: MEAL PLANS ==================== -->
+        <section id="tab-plans" class="tab-section hidden animate-fade-in">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <span
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-xs font-bold uppercase tracking-wider mb-3">
+                    <i data-lucide="piggy-bank" class="w-3.5 h-3.5"></i> Student Cash-Flow Saver
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mb-2">Prime Bites Meal
+                    Subscriptions</h2>
+                <p class="text-sm sm:text-base text-slate-600">Pay once when allowance drops, lock in lower prices
+                    against food inflation, and redeem fresh meals on demand all month.</p>
+            </div>
+
+            <!-- Customization Controls -->
+            <div
+                class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm mb-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Preferred Meal
+                        Slot</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="setPlanPref('slot', 'Lunch (1:00 PM)')" id="prefSlotLunch"
+                            class="plan-slot-btn py-2.5 px-3 rounded-xl text-sm font-semibold border-2 border-brand-500 bg-brand-50 text-brand-700 transition">
+                            ☀️ Lunch (1:00 PM)
+                        </button>
+                        <button type="button" onclick="setPlanPref('slot', 'Dinner (6:00 PM)')" id="prefSlotDinner"
+                            class="plan-slot-btn py-2.5 px-3 rounded-xl text-sm font-semibold border-2 border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 transition">
+                            🌙 Dinner (6:00 PM)
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <label for="planRotationSelect"
+                        class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Preferred Base Meal
+                        Rotation</label>
+                    <select id="planRotationSelect" onchange="setPlanPref('rotation', this.value)"
+                        class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-sm font-semibold rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <option value="Chef's Mix (Jollof + Fried Rice + Pasta)">Chef's Mix (Jollof + Fried Rice +
+                            Pasta)</option>
+                        <option value="Jollof &amp; Rice Lovers (Smoky Jollof / Coconut / Fried)">Jollof &amp; Rice
+                            Lovers (Smoky Jollof / Coconut / Fried)</option>
+                        <option value="Light &amp; Grill (Shawarma / Pasta / Asun)">Light &amp; Grill (Shawarma / Pasta
+                            / Asun)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Subscription Tiers Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Tier 1 -->
+                <div
+                    class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between hover:border-brand-300 transition">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Starter Tier</span>
+                            <span
+                                class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Save
+                                10%</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-slate-900">Weekly Hustle</h3>
+                        <p class="text-sm text-slate-500 mb-4">5 Meals / Week</p>
+                        <div class="flex items-baseline gap-1 mb-1">
+                            <span class="text-3xl font-black text-slate-900">₦12,500</span>
+                            <span class="text-xs text-slate-500 font-medium">/ bundle</span>
+                        </div>
+                        <p class="text-xs font-semibold text-brand-600 mb-5">₦2,500 per meal (vs ₦2,800+)</p>
+                        <ul class="space-y-2.5 text-sm text-slate-600 mb-6">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
+                                    class="w-4 h-4 text-emerald-500 shrink-0"></i> 5 full meal packs with protein</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
+                                    class="w-4 h-4 text-emerald-500 shrink-0"></i> Priority hostel batch dispatch</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
+                                    class="w-4 h-4 text-emerald-500 shrink-0"></i> Valid for 10 days from purchase</li>
+                        </ul>
+                    </div>
+                    <button onclick="addPlanToCart('weekly')"
+                        class="w-full py-3 rounded-xl bg-slate-900 hover:bg-brand-600 text-white font-bold text-sm transition active:scale-95">
+                        Add Weekly Hustle
+                    </button>
+                </div>
+
+                <!-- Tier 2 (Popular) -->
+                <div
+                    class="relative bg-white rounded-2xl p-6 border-2 border-brand-500 shadow-lg shadow-brand-500/10 flex flex-col justify-between transform md:-translate-y-2">
+                    <div
+                        class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-brand-600 text-white text-[11px] font-extrabold uppercase tracking-wider shadow">
+                        Most Popular
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-3 mt-1">
+                            <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Best Value</span>
+                            <span
+                                class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Save
+                                14%</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-slate-900">Bi-Weekly Scholar</h3>
+                        <p class="text-sm text-slate-500 mb-4">10 Meals Bundle</p>
+                        <div class="flex items-baseline gap-1 mb-1">
+                            <span class="text-3xl font-black text-slate-900">₦24,000</span>
+                            <span class="text-xs text-slate-500 font-medium">/ bundle</span>
+                        </div>
+                        <p class="text-xs font-semibold text-brand-600 mb-5">₦2,400 per meal (Save ₦4,000)</p>
+                        <ul class="space-y-2.5 text-sm text-slate-600 mb-6">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
+                                    class="w-4 h-4 text-emerald-500 shrink-0"></i> 10 full meal packs + 2 free Zobo</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
+                                    class="w-4 h-4 text-emerald-500 shrink-0"></i> Free hostel delivery on batch slots
+                            </li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
+                                    class="w-4 h-4 text-emerald-500 shrink-0"></i> Pause &amp; roll over during short
+                                breaks</li>
+                        </ul>
+                    </div>
+                    <button onclick="addPlanToCart('biweekly')"
+                        class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition shadow-md shadow-brand-500/25 active:scale-95">
+                        Add Bi-Weekly Scholar
+                    </button>
+                </div>
+
+                <!-- Tier 3 -->
+                <div
+                    class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between hover:border-brand-300 transition">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Full Month</span>
+                            <span
+                                class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Save
+                                20%</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-slate-900">Monthly Boss</h3>
+                        <p class="text-sm text-slate-500 mb-4">20 Meals / Month</p>
+                        <div class="flex items-baseline gap-1 mb-1">
+                            <span class="text-3xl font-black text-slate-900">₦45,000</span>
+                            <span class="text-xs text-slate-500 font-medium">/ bundle</span>
+                        </div>
+                        <p class="text-xs font-semibold text-brand-600 mb-5">₦2,250 per meal (Save ₦11,000+)</p>
+                        <ul class="space-y-2.5 text-sm text-slate-600 mb-6">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
+                                    class="w-4 h-4 text-emerald-500 shrink-0"></i> 20 full meals + 5 chilled drinks</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
+                                    class="w-4 h-4 text-emerald-500 shrink-0"></i> Guaranteed price lock all month</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2"
+                                    class="w-4 h-4 text-emerald-500 shrink-0"></i> Dedicated WhatsApp concierge</li>
+                        </ul>
+                    </div>
+                    <button onclick="addPlanToCart('monthly')"
+                        class="w-full py-3 rounded-xl bg-slate-900 hover:bg-brand-600 text-white font-bold text-sm transition active:scale-95">
+                        Add Monthly Boss
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: CORPORATE B2B ==================== -->
+        <section id="tab-b2b" class="tab-section hidden animate-fade-in">
+            <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl p-6 sm:p-8 text-white mb-6 shadow-md">
+                <div class="max-w-2xl">
+                    <span
+                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider mb-3">
+                        <i data-lucide="briefcase" class="w-3.5 h-3.5"></i> Port Harcourt Office Catering
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black tracking-tight mb-2">Reliable Staff Lunch Contracts for
+                        PH Businesses</h2>
+                    <p class="text-sm sm:text-base text-slate-300">Serving corporate offices, banks, clinics, and oil
+                        &amp; gas teams across <strong class="text-white">Aba Road, GRA Phase 1–3, and
+                            Trans-Amadi</strong>. Zero app commissions, automated monthly invoicing, and punctual batch
+                        delivery.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Quote Estimator -->
+                <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-5 flex items-center gap-2">
+                        <i data-lucide="calculator" class="w-5 h-5 text-brand-600"></i> Interactive Quote Estimator
+                    </h3>
+
+                    <div class="space-y-5">
+                        <!-- Staff Headcount Slider -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <label for="b2bStaffRange" class="text-sm font-bold text-slate-700">Staff
+                                    Headcount</label>
+                                <span
+                                    class="px-3 py-1 rounded-lg bg-brand-50 text-brand-700 font-extrabold text-sm"><span
+                                        id="b2bStaffValue">30</span> Staff</span>
+                            </div>
+                            <input id="b2bStaffRange" type="range" min="10" max="200" step="5" value="30"
+                                oninput="updateB2BQuote()" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer" />
+                            <div class="flex justify-between text-[11px] font-medium text-slate-400 mt-1">
+                                <span>10 staff</span>
+                                <span>50+ (5% off)</span>
+                                <span>100+ (10% off)</span>
+                                <span>200 staff</span>
+                            </div>
+                        </div>
+
+                        <!-- Frequency & Package Tier -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="b2bFrequency" class="block text-sm font-bold text-slate-700 mb-1.5">Delivery
+                                    Frequency</label>
+                                <select id="b2bFrequency" onchange="updateB2BQuote()"
+                                    class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-sm font-semibold rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                    <option value="12">3 days / week (12 days/mo)</option>
+                                    <option value="20" selected>5 days / week (20 days/mo)</option>
+                                    <option value="22">Monthly Contract (22 days/mo)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="b2bTier" class="block text-sm font-bold text-slate-700 mb-1.5">Package
+                                    Tier</label>
+                                <select id="b2bTier" onchange="updateB2BQuote()"
+                                    class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-sm font-semibold rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                    <option value="3500">Standard Lunch Pack (₦3,500)</option>
+                                    <option value="4800">Executive Pack (₦4,800)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Live Calculation Summary Box -->
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2">
+                            <div class="flex justify-between text-sm text-slate-600">
+                                <span>Monthly Packs Volume</span>
+                                <span class="font-bold text-slate-900" id="b2bTotalPacks">600 packs</span>
+                            </div>
+                            <div class="flex justify-between text-sm text-slate-600">
+                                <span>Subtotal (Before Discount)</span>
+                                <span class="font-semibold text-slate-900" id="b2bSubtotal">₦2,100,000</span>
+                            </div>
+                            <div class="flex justify-between text-sm text-emerald-600">
+                                <span>Volume Discount (<span id="b2bDiscountPct">0%</span>)</span>
+                                <span class="font-bold" id="b2bDiscountAmt">-₦0</span>
+                            </div>
+                            <div class="border-t border-slate-200 pt-2.5 mt-2 flex justify-between items-baseline">
+                                <span class="text-sm font-extrabold text-slate-900">Estimated Monthly Total</span>
+                                <span class="text-2xl font-black text-brand-600" id="b2bMonthlyTotal">₦2,100,000</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500 text-right">Annual Contract Est: <strong
+                                    id="b2bAnnualTotal">₦25,200,000</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Invoice Request Form -->
+                <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+                        <i data-lucide="file-text" class="w-5 h-5 text-brand-600"></i> Request Corporate Invoice
+                    </h3>
+                    <form id="b2bForm" onsubmit="submitB2BRequest(event)" class="space-y-3.5">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Company Name</label>
+                            <input type="text" id="b2bCompany" required placeholder="e.g. Horizon Energy Ltd"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Contact Person (HR /
+                                Admin)</label>
+                            <input type="text" id="b2bContact" required placeholder="Full Name"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Phone / WhatsApp</label>
+                            <input type="tel" id="b2bPhone" required placeholder="0803 000 0000"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Office Area in Port
+                                Harcourt</label>
+                            <select id="b2bArea"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                <option value="GRA Phase 1–3">GRA Phase 1–3</option>
+                                <option value="Aba Road Corridor">Aba Road Corridor</option>
+                                <option value="Trans-Amadi Industrial Layout">Trans-Amadi Industrial Layout</option>
+                                <option value="Peter Odili / Woji">Peter Odili / Woji</option>
+                            </select>
+                        </div>
+                        <button type="submit"
+                            class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition shadow-md shadow-brand-500/20 active:scale-95 mt-2">
+                            Request Corporate Invoice
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <!-- ==================== TAB 4: CART & CHECKOUT ==================== -->
+        <section id="tab-cart" class="tab-section hidden animate-fade-in">
+            <div class="flex items-center justify-between mb-5">
+                <h2 class="text-2xl font-black text-slate-900">Your Cart</h2>
+                <button onclick="clearCart()" id="clearCartBtn"
+                    class="hidden text-xs font-bold text-red-600 hover:underline">Clear All</button>
+            </div>
+
+            <!-- Empty Cart State -->
+            <div id="emptyCartState" class="bg-white rounded-2xl p-10 text-center border border-slate-200 shadow-sm">
+                <div
+                    class="w-16 h-16 rounded-full bg-brand-50 text-brand-500 flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-1">Your cart is empty</h3>
+                <p class="text-sm text-slate-500 mb-5">Add fresh meals or a student subscription plan to get started.
+                </p>
+                <button onclick="switchTab('order')"
+                    class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold transition">
+                    Browse Menu
+                </button>
+            </div>
+
+            <!-- Filled Cart Grid -->
+            <div id="filledCartState" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Items List -->
+                <div class="lg:col-span-7 space-y-3" id="cartItemsContainer"></div>
+
+                <!-- Checkout & Summary Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm sticky top-20">
+                        <h3 class="text-base font-extrabold text-slate-900 mb-4">Order Summary &amp; Checkout</h3>
+
+                        <!-- Pricing Breakdown -->
+                        <div class="space-y-2 text-sm pb-4 mb-4 border-b border-slate-200">
+                            <div class="flex justify-between text-slate-600">
+                                <span>Subtotal</span>
+                                <span class="font-bold text-slate-900" id="cartSubtotal">₦0</span>
+                            </div>
+                            <div class="flex justify-between text-slate-600">
+                                <span>Delivery (<span id="cartZoneName">Hostel B (RSU)</span>)</span>
+                                <span class="font-bold text-slate-900" id="cartDeliveryFee">₦300</span>
+                            </div>
+                            <div id="cartSlotDiscountRow" class="hidden flex justify-between text-emerald-600">
+                                <span>1:00 PM Batch Discount</span>
+                                <span class="font-bold">-₦100</span>
+                            </div>
+                            <div class="flex justify-between items-baseline pt-2 border-t border-slate-100">
+                                <span class="text-base font-extrabold text-slate-900">Total</span>
+                                <span class="text-2xl font-black text-brand-600" id="cartTotal">₦0</span>
+                            </div>
+                        </div>
+
+                        <!-- Customer Checkout Form -->
+                        <form id="checkoutForm" onsubmit="placeOrder(event)" class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Full Name</label>
+                                <input type="text" id="custName" required placeholder="e.g. Chinedu Okafor"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Phone / WhatsApp
+                                    Number</label>
+                                <input type="tel" id="custPhone" required placeholder="0803 000 0000"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Hostel Room / Landmark
+                                    Address</label>
+                                <input type="text" id="custAddress" required placeholder="e.g. Hostel B, Room 204"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                            </div>
+
+                            <!-- Payment Method Toggle -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Payment Method</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button type="button" onclick="setPaymentMethod('Bank Transfer')"
+                                        id="payTransferBtn"
+                                        class="py-2 px-2 rounded-xl text-xs font-bold border-2 border-brand-500 bg-brand-50 text-brand-700 transition">
+                                        Bank Transfer
+                                    </button>
+                                    <button type="button" onclick="setPaymentMethod('Paystack Card')" id="payCardBtn"
+                                        class="py-2 px-2 rounded-xl text-xs font-bold border-2 border-slate-200 bg-slate-50 text-slate-600 transition">
+                                        Paystack Card
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button type="submit"
+                                class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 active:scale-95 mt-3">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i> Place Order &amp; Send to WhatsApp
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- STICKY BOTTOM NAVIGATION BAR (Mobile Only) -->
+    <nav
+        class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 px-2 py-2 flex items-center justify-around shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+        <button data-tab="order" onclick="switchTab('order')"
+            class="nav-tab-mobile flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-brand-600">
+            <i data-lucide="utensils" class="w-5 h-5"></i>
+            <span class="text-[10px] font-bold">Order Now</span>
+        </button>
+        <button data-tab="plans" onclick="switchTab('plans')"
+            class="nav-tab-mobile flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-slate-500">
+            <i data-lucide="calendar-check" class="w-5 h-5"></i>
+            <span class="text-[10px] font-bold">Meal Plans</span>
+        </button>
+        <button data-tab="b2b" onclick="switchTab('b2b')"
+            class="nav-tab-mobile flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-slate-500">
+            <i data-lucide="building-2" class="w-5 h-5"></i>
+            <span class="text-[10px] font-bold">Corporate</span>
+        </button>
+        <button data-tab="cart" onclick="switchTab('cart')"
+            class="nav-tab-mobile relative flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-slate-500">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span class="text-[10px] font-bold">Cart</span>
+            <span
+                class="cart-badge hidden absolute top-0 right-1.5 w-4 h-4 flex items-center justify-center text-[9px] font-bold bg-brand-600 text-white rounded-full">0</span>
+        </button>
+    </nav>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast"
+        class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-full text-sm font-semibold shadow-xl flex items-center gap-2 transition-all duration-300 opacity-0 pointer-events-none translate-y-4">
+        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toastMessage">Added to cart</span>
+    </div>
+
+    <!-- MODAL (Order Confirmation & B2B Receipt) -->
+    <div id="modalOverlay"
+        class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl animate-fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2">
+                    <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                        <i data-lucide="check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 id="modalTitle" class="text-lg font-extrabold text-slate-900">Order Confirmed!</h3>
+                        <p id="modalRef" class="text-xs font-bold text-brand-600">#PB-4821</p>
+                    </div>
+                </div>
+                <button onclick="closeModal()"
+                    class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="modalBody" class="text-sm text-slate-600 space-y-3 mb-5"></div>
+            <div id="modalActions" class="flex flex-col gap-2"></div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT APPLICATION LOGIC -->
+    <script>
+        // ---- STATE ----
+        const MENU_ITEMS = [
+            { id: 'm1', name: 'Smoky Party Jollof + Chicken & Plantain', category: 'Rice Combos', price: 2800, desc: 'Firewood-style party jollof rice, spiced grilled chicken, and sweet fried dodo.', emoji: '🍛', badge: 'Best Seller', bg: 'from-orange-100 to-amber-50' },
+            { id: 'm2', name: 'Special Fried Rice + Peppered Turkey', category: 'Rice Combos', price: 3500, desc: 'Rich vegetable fried rice paired with crispy, pepper-sauced turkey wings.', emoji: '🍗', badge: 'Popular', bg: 'from-amber-100 to-yellow-50' },
+            { id: 'm3', name: 'Prime Loaded Shawarma (Double Sausage & Chicken)', category: 'Grills & Shawarma', price: 2500, desc: 'Toasted wrap stuffed with juicy shredded chicken, double sausage & creamy sauce.', emoji: '🌯', badge: 'Hot', bg: 'from-red-100 to-orange-50' },
+            { id: 'm4', name: 'Stir-Fry Spaghetti + Suya Beef', category: 'Pasta & Sides', price: 2700, desc: 'Savory tossed spaghetti with peppers, sweet corn & smoky grilled suya strips.', emoji: '🍝', badge: 'Student Fav', bg: 'from-orange-100 to-rose-50' },
+            { id: 'm5', name: 'Grilled Asun & Fried Yam Combo', category: 'Grills & Shawarma', price: 3200, desc: 'Spicy peppered goat meat (Asun) served with golden fried yam chips & dip.', emoji: '🔥', badge: 'Spicy', bg: 'from-red-100 to-amber-50' },
+            { id: 'm6', name: 'Native Coconut Rice + Grilled Fish', category: 'Rice Combos', price: 3800, desc: 'Fragrant coconut milk rice cooked with smoked prawns & whole grilled croaker.', emoji: '🐟', badge: 'Chef Special', bg: 'from-emerald-50 to-amber-50' },
+            { id: 'm7', name: 'Chilled Prime Zobo (500ml)', category: 'Drinks', price: 800, desc: 'Naturally brewed hibiscus drink spiced with ginger, cloves & pineapple.', emoji: '🥤', badge: 'Chilled', bg: 'from-rose-100 to-pink-50' },
+            { id: 'm8', name: 'Creamy Tigernut Drink (500ml)', category: 'Drinks', price: 1200, desc: 'Freshly blended tigernut milk sweetened naturally with dates & coconut.', emoji: '🥥', badge: 'Fresh', bg: 'from-amber-50 to-stone-100' },
+        ];
+
+        const MEAL_PLANS = {
+            weekly: { id: 'p-weekly', name: 'Weekly Hustle (5 Meals / Week)', price: 12500, type: 'plan', emoji: '📅' },
+            biweekly: { id: 'p-biweekly', name: 'Bi-Weekly Scholar (10 Meals)', price: 24000, type: 'plan', emoji: '🎓' },
+            monthly: { id: 'p-monthly', name: 'Monthly Boss (20 Meals)', price: 45000, type: 'plan', emoji: '👑' },
+        };
+
+        let state = {
+            activeTab: 'order',
+            selectedCategory: 'All',
+            zone: 'Hostel B (RSU)',
+            deliveryFee: 300,
+            slot: 'Express (35–45 mins)',
+            slotDiscount: 0,
+            planSlot: 'Lunch (1:00 PM)',
+            planRotation: "Chef's Mix (Jollof + Fried Rice + Pasta)",
+            paymentMethod: 'Bank Transfer',
+            cart: [],
+        };
+
+        // Format currency in Naira
+        const naira = (amt) => '₦' + Number(amt).toLocaleString('en-NG');
+
+        // ---- INITIALIZATION ----
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMenu();
+            updateB2BQuote();
+            lucide.createIcons();
+        });
+
+        // ---- NAVIGATION ----
+        function switchTab(tab) {
+            state.activeTab = tab;
+            document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tab}`).classList.remove('hidden');
+
+            // Update Desktop nav styles
+            document.querySelectorAll('.nav-tab-desktop').forEach(btn => {
+                if (btn.dataset.tab === tab) {
+                    btn.classList.add('bg-white', 'text-brand-600', 'shadow-sm');
+                    btn.classList.remove('text-slate-600');
+                } else {
+                    btn.classList.remove('bg-white', 'text-brand-600', 'shadow-sm');
+                    btn.classList.add('text-slate-600');
+                }
+            });
+
+            // Update Mobile nav styles
+            document.querySelectorAll('.nav-tab-mobile').forEach(btn => {
+                if (btn.dataset.tab === tab) {
+                    btn.classList.add('text-brand-600');
+                    btn.classList.remove('text-slate-500');
+                } else {
+                    btn.classList.remove('text-brand-600');
+                    btn.classList.add('text-slate-500');
+                }
+            });
+
+            if (tab === 'cart') renderCart();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        // ---- DELIVERY ZONE & SLOT ----
+        function handleZoneChange() {
+            const sel = document.getElementById('zoneSelect');
+            const opt = sel.options[sel.selectedIndex];
+            state.zone = opt.value;
+            state.deliveryFee = Number(opt.dataset.fee);
+            document.getElementById('headerZoneLabel').textContent = `${state.zone.split(' ')[0]} (${naira(state.deliveryFee)})`;
+            if (state.activeTab === 'cart') renderCart();
+            showToast(`Zone updated: ${state.zone} (${naira(state.deliveryFee)})`);
+        }
+
+        function handleSlotChange() {
+            const sel = document.getElementById('slotSelect');
+            const opt = sel.options[sel.selectedIndex];
+            state.slot = opt.value;
+            state.slotDiscount = Number(opt.dataset.discount);
+            if (state.activeTab === 'cart') renderCart();
+        }
+
+        // ---- MENU RENDERING & FILTER ----
+        function filterCategory(cat) {
+            state.selectedCategory = cat;
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.classList.add('bg-brand-600', 'text-white', 'shadow-sm');
+                    btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                } else {
+                    btn.classList.remove('bg-brand-600', 'text-white', 'shadow-sm');
+                    btn.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                }
+            });
+            renderMenu();
+        }
+
+        function renderMenu() {
+            const grid = document.getElementById('menuGrid');
+            const filtered = state.selectedCategory === 'All'
+                ? MENU_ITEMS
+                : MENU_ITEMS.filter(i => i.category === state.selectedCategory);
+
+            grid.innerHTML = filtered.map(item => {
+                const inCart = state.cart.find(c => c.id === item.id);
+                const qty = inCart ? inCart.qty : 0;
+
+                return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between hover:border-brand-300 hover:shadow-md transition">
+            <div>
+              <div class="relative h-32 bg-gradient-to-br ${item.bg} flex items-center justify-center text-6xl select-none">
+                ${item.emoji}
+                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white/90 text-slate-800 text-[11px] font-bold shadow-sm">
+                  ${item.badge}
+                </span>
+              </div>
+              <div class="p-4">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-brand-600 mb-1">${item.category}</div>
+                <h3 class="text-base font-extrabold text-slate-900 leading-snug mb-1.5">${item.name}</h3>
+                <p class="text-xs text-slate-500 leading-relaxed">${item.desc}</p>
+              </div>
+            </div>
+            <div class="px-4 pb-4 flex items-center justify-between gap-2">
+              <span class="text-lg font-black text-slate-900">${naira(item.price)}</span>
+              ${qty === 0
+                        ? `<button onclick="addToCart('${item.id}')" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition shadow-sm active:scale-95">
+                    + Add to Cart
+                  </button>`
+                        : `<div class="flex items-center gap-2 bg-brand-50 border border-brand-200 rounded-xl p-1">
+                    <button onclick="updateQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white text-brand-700 font-bold text-sm shadow-sm hover:bg-brand-100">-</button>
+                    <span class="w-5 text-center text-xs font-extrabold text-brand-800">${qty}</span>
+                    <button onclick="updateQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-brand-600 text-white font-bold text-sm shadow-sm hover:bg-brand-700">+</button>
+                  </div>`
+                    }
+            </div>
+          </div>
+        `;
+            }).join('');
+        }
+        // ---- MEAL PLANS ----
+        function setPlanPref(key, value) {
+            if (key === 'slot') {
+                state.planSlot = value;
+                const lunchBtn = document.getElementById('prefSlotLunch');
+                const dinnerBtn = document.getElementById('prefSlotDinner');
+                if (value.includes('Lunch')) {
+                    lunchBtn.className = 'plan-slot-btn py-2.5 px-3 rounded-xl text-sm font-semibold border-2 border-brand-500 bg-brand-50 text-brand-700 transition';
+                    dinnerBtn.className = 'plan-slot-btn py-2.5 px-3 rounded-xl text-sm font-semibold border-2 border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 transition';
+                } else {
+                    dinnerBtn.className = 'plan-slot-btn py-2.5 px-3 rounded-xl text-sm font-semibold border-2 border-brand-500 bg-brand-50 text-brand-700 transition';
+                    lunchBtn.className = 'plan-slot-btn py-2.5 px-3 rounded-xl text-sm font-semibold border-2 border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 transition';
+                }
+            } else {
+                state.planRotation = value;
+            }
+        }
+
+        function addPlanToCart(tierKey) {
+            const plan = MEAL_PLANS[tierKey];
+            const existing = state.cart.find(c => c.id === plan.id);
+            if (existing) {
+                existing.qty += 1;
+                existing.meta = `${state.planSlot} • ${state.planRotation}`;
+            } else {
+                state.cart.push({
+                    id: plan.id,
+                    name: plan.name,
+                    price: plan.price,
+                    emoji: plan.emoji,
+                    meta: `${state.planSlot} • ${state.planRotation}`,
+                    qty: 1,
+                });
+            }
+            updateBadges();
+            showToast(`${plan.name} added to cart!`);
+        }
+
+        // ---- CART LOGIC ----
+        function addToCart(itemId) {
+            const item = MENU_ITEMS.find(i => i.id === itemId);
+            const existing = state.cart.find(c => c.id === itemId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                state.cart.push({ id: item.id, name: item.name, price: item.price, emoji: item.emoji, meta: item.category, qty: 1 });
+            }
+            updateBadges();
+            renderMenu();
+            showToast(`Added ${item.name.split('+')[0].trim()}`);
+        }
+
+        function updateQty(itemId, delta) {
+            const idx = state.cart.findIndex(c => c.id === itemId);
+            if (idx === -1) return;
+            state.cart[idx].qty += delta;
+            if (state.cart[idx].qty <= 0) {
+                state.cart.splice(idx, 1);
+            }
+            updateBadges();
+            renderMenu();
+            if (state.activeTab === 'cart') renderCart();
+        }
+
+        function removeFromCart(itemId) {
+            state.cart = state.cart.filter(c => c.id !== itemId);
+            updateBadges();
+            renderMenu();
+            renderCart();
+        }
+
+        function clearCart() {
+            state.cart = [];
+            updateBadges();
+            renderMenu();
+            renderCart();
+        }
+
+        function updateBadges() {
+            const totalItems = state.cart.reduce((sum, i) => sum + i.qty, 0);
+            document.querySelectorAll('.cart-badge').forEach(badge => {
+                badge.textContent = totalItems;
+                if (totalItems > 0) badge.classList.remove('hidden');
+                else badge.classList.add('hidden');
+            });
+        }
+
+        function renderCart() {
+            const emptyEl = document.getElementById('emptyCartState');
+            const filledEl = document.getElementById('filledCartState');
+            const clearBtn = document.getElementById('clearCartBtn');
+
+            if (state.cart.length === 0) {
+                emptyEl.classList.remove('hidden');
+                filledEl.classList.add('hidden');
+                clearBtn.classList.add('hidden');
+                return;
+            }
+
+            emptyEl.classList.add('hidden');
+            filledEl.classList.remove('hidden');
+            clearBtn.classList.remove('hidden');
+
+            const container = document.getElementById('cartItemsContainer');
+            container.innerHTML = state.cart.map(item => `
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center gap-3">
+          <div class="w-12 h-12 rounded-xl bg-brand-50 flex items-center justify-center text-2xl shrink-0">${item.emoji}</div>
+          <div class="flex-1 min-w-0">
+            <h4 class="text-sm font-extrabold text-slate-900 truncate">${item.name}</h4>
+            <p class="text-[11px] text-slate-500 truncate">${item.meta}</p>
+            <p class="text-sm font-black text-brand-600 mt-0.5">${naira(item.price * item.qty)}</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="updateQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-sm">-</button>
+            <span class="w-5 text-center text-xs font-extrabold">${item.qty}</span>
+            <button onclick="updateQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-sm">+</button>
+            <button onclick="removeFromCart('${item.id}')" class="ml-1 p-1.5 text-slate-400 hover:text-red-500">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+            const subtotal = state.cart.reduce((s, i) => s + (i.price * i.qty), 0);
+            const total = Math.max(0, subtotal + state.deliveryFee - state.slotDiscount);
+
+            document.getElementById('cartSubtotal').textContent = naira(subtotal);
+            document.getElementById('cartZoneName').textContent = state.zone;
+            document.getElementById('cartDeliveryFee').textContent = naira(state.deliveryFee);
+            document.getElementById('cartTotal').textContent = naira(total);
+
+            const discRow = document.getElementById('cartSlotDiscountRow');
+            if (state.slotDiscount > 0) discRow.classList.remove('hidden');
+            else discRow.classList.add('hidden');
+
+            lucide.createIcons();
+        }
+
+        function setPaymentMethod(method) {
+            state.paymentMethod = method;
+            const tBtn = document.getElementById('payTransferBtn');
+            const cBtn = document.getElementById('payCardBtn');
+            if (method === 'Bank Transfer') {
+                tBtn.className = 'py-2 px-2 rounded-xl text-xs font-bold border-2 border-brand-500 bg-brand-50 text-brand-700 transition';
+                cBtn.className = 'py-2 px-2 rounded-xl text-xs font-bold border-2 border-slate-200 bg-slate-50 text-slate-600 transition';
+            } else {
+                cBtn.className = 'py-2 px-2 rounded-xl text-xs font-bold border-2 border-brand-500 bg-brand-50 text-brand-700 transition';
+                tBtn.className = 'py-2 px-2 rounded-xl text-xs font-bold border-2 border-slate-200 bg-slate-50 text-slate-600 transition';
+            }
+        }
+
+        function placeOrder(e) {
+            e.preventDefault();
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
+            const ticketId = '#PB-' + Math.floor(1000 + Math.random() * 9000);
+
+            const subtotal = state.cart.reduce((s, i) => s + (i.price * i.qty), 0);
+            const total = Math.max(0, subtotal + state.deliveryFee - state.slotDiscount);
+
+            const itemsSummary = state.cart.map(i => `• ${i.qty}x ${i.name} (${naira(i.price * i.qty)})`).join('\n');
+            const waMessage = `Hello Prime Bites! New Order ${ticketId}\n\n${itemsSummary}\n\nZone: ${state.zone}\nSlot: ${state.slot}\nAddress: ${address}\nPayment: ${state.paymentMethod}\nTotal: ${naira(total)}\n\nCustomer: ${name} (${phone})`;
+
+            const waUrl = `https://wa.me/2348000000000?text=${encodeURIComponent(waMessage)}`;
+
+            openModal(
+                'Order Confirmed!',
+                ticketId,
+                `
+          <p class="text-slate-700">Thanks, <strong>${name}</strong>! Your order ticket has been generated for dispatch.</p>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 text-xs space-y-1">
+            <div><strong>Delivery Zone:</strong> ${state.zone}</div>
+            <div><strong>Address:</strong> ${address}</div>
+            <div><strong>Slot:</strong> ${state.slot}</div>
+            <div><strong>Payment:</strong> ${state.paymentMethod}</div>
+            <div class="pt-1 border-t border-slate-200 text-sm font-black text-brand-600">Total: ${naira(total)}</div>
+          </div>
+          <p class="text-[11px] text-slate-500">Tap below to send this pre-formatted ticket directly to Prime Bites WhatsApp Dispatch.</p>
+        `,
+                `
+          <a href="${waUrl}" target="_blank" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm text-center flex items-center justify-center gap-2">
+            Open in WhatsApp Dispatch
+          </a>
+          <button onclick="closeModal(); clearCart(); switchTab('order');" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">
+            Done &amp; Return to Menu
+          </button>
+        `
+            );
+        }
+
+        // ---- CORPORATE B2B ----
+        function updateB2BQuote() {
+            const staff = Number(document.getElementById('b2bStaffRange').value);
+            const daysPerMonth = Number(document.getElementById('b2bFrequency').value);
+            const pricePerPack = Number(document.getElementById('b2bTier').value);
+
+            document.getElementById('b2bStaffValue').textContent = staff;
+
+            const totalPacks = staff * daysPerMonth;
+            const subtotal = totalPacks * pricePerPack;
+
+            let discountPct = 0;
+            if (staff >= 100) discountPct = 10;
+            else if (staff >= 50) discountPct = 5;
+
+            const discountAmt = Math.round(subtotal * (discountPct / 100));
+            const monthlyTotal = subtotal - discountAmt;
+            const annualTotal = monthlyTotal * 12;
+
+            document.getElementById('b2bTotalPacks').textContent = totalPacks.toLocaleString('en-NG') + ' packs';
+            document.getElementById('b2bSubtotal').textContent = naira(subtotal);
+            document.getElementById('b2bDiscountPct').textContent = discountPct + '%';
+            document.getElementById('b2bDiscountAmt').textContent = '-' + naira(discountAmt);
+            document.getElementById('b2bMonthlyTotal').textContent = naira(monthlyTotal);
+            document.getElementById('b2bAnnualTotal').textContent = naira(annualTotal);
+        }
+
+        function submitB2BRequest(e) {
+            e.preventDefault();
+            const company = document.getElementById('b2bCompany').value.trim();
+            const contact = document.getElementById('b2bContact').value.trim();
+            const area = document.getElementById('b2bArea').value;
+            const staff = document.getElementById('b2bStaffRange').value;
+            const monthly = document.getElementById('b2bMonthlyTotal').textContent;
+            const refId = '#B2B-' + Math.floor(10000 + Math.random() * 90000);
+
+            openModal(
+                'Invoice Request Received',
+                refId,
+                `
+          <p class="text-slate-700">Our Corporate Accounts desk will send a formal PDF invoice and tasting schedule to <strong>${contact}</strong> at <strong>${company}</strong>.</p>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 text-xs space-y-1">
+            <div><strong>Office Zone:</strong> ${area}</div>
+            <div><strong>Estimated Staff:</strong> ${staff} staff</div>
+            <div class="pt-1 border-t border-slate-200 text-sm font-black text-brand-600">Monthly Est: ${monthly}</div>
+          </div>
+        `,
+                `
+          <button onclick="closeModal(); document.getElementById('b2bForm').reset();" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm">
+            Close Receipt
+          </button>
+        `
+            );
+        }
+
+        // ---- HELPERS (TOAST & MODAL) ----
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            }, 2400);
+        }
+
+        function openModal(title, ref, bodyHtml, actionsHtml) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalRef').textContent = ref;
+            document.getElementById('modalBody').innerHTML = bodyHtml;
+            document.getElementById('modalActions').innerHTML = actionsHtml;
+            const overlay = document.getElementById('modalOverlay');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            const overlay = document.getElementById('modalOverlay');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
