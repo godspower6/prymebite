@@ -1,0 +1,12 @@
+{
+    "name": "Pryme Bite — RSU & Port Harcourt Food",
+    "short_name": "Pryme Bite",
+    "description": "Fast batch food delivery, student meal subscriptions, and Port Harcourt B2B lunches.",
+    "start_url": "/?source=pwa",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#fafaf9",
+    "theme_color": "#d97706",
+    "lang": "en-NG"
+}
