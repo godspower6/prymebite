@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#d97706" />
+    <title>Sign In — Prime Bites</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Supabase JS Client (swap URL & ANON KEY below when going live) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        @keyframes panelIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .auth-panel:not(.hidden) {
+            animation: panelIn 180ms ease-out both;
+        }
+
+        .pb-btn {
+            transition: transform 120ms ease, background-color 150ms ease, border-color 150ms ease;
+        }
+
+        .pb-btn:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+
+<body class="bg-stone-50 text-stone-900 min-h-screen flex flex-col justify-between antialiased selection:bg-amber-200">
+
+    <!-- Minimal Header -->
+    <header class="bg-white/95 backdrop-blur border-b border-stone-200/80">
+        <div class="max-w-md mx-auto px-4 py-3.5 flex items-center justify-between">
+            <a href="index.html" class="block">
+                <h1 class="text-xl font-bold tracking-tight text-amber-700 leading-none">Prime Bites</h1>
+                <p class="text-[11px] text-stone-500 mt-0.5">RSU Campus &amp; Port Harcourt Dispatch</p>
+            </a>
+            <a href="index.html"
+                class="text-xs font-medium text-stone-600 hover:text-amber-700 px-2.5 py-1.5 rounded-lg hover:bg-stone-100">
+                ← Back to Menu
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Auth Card -->
+    <main class="flex-1 flex items-center justify-center px-4 py-10">
+        <div class="w-full max-w-md bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-5">
+
+            <!-- Mode Switcher Tabs -->
+            <div class="grid grid-cols-2 gap-1.5 bg-stone-100 p-1 rounded-xl">
+                <button id="tabLoginBtn" type="button"
+                    class="pb-btn py-2 text-sm font-semibold rounded-lg bg-white text-stone-900 shadow-sm">
+                    Login
+                </button>
+                <button id="tabRegisterBtn" type="button"
+                    class="pb-btn py-2 text-sm font-medium rounded-lg text-stone-600 hover:text-stone-900">
+                    Create Account
+                </button>
+            </div>
+
+            <!-- Status / Error Banner -->
+            <div id="authAlert" class="hidden text-xs rounded-xl px-3.5 py-2.5 border"></div>
+
+            <!-- LOGIN FORM -->
+            <form id="loginForm" class="auth-panel space-y-4">
+                <div>
+                    <h2 class="text-lg font-bold text-stone-900">Welcome back</h2>
+                    <p class="text-xs text-stone-500 mt-0.5">Sign in to order faster or redeem your meal credits.</p>
+                </div>
+
+                <label class="block text-sm">
+                    <span class="text-stone-700 font-medium">Email Address</span>
+                    <input id="loginEmail" type="email" required placeholder="you@example.com"
+                        class="mt-1.5 w-full border border-stone-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500" />
+                </label>
+
+                <label class="block text-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-stone-700 font-medium">Password</span>
+                        <button id="forgotBtn" type="button" class="text-xs font-medium text-amber-700 hover:underline">
+                            Forgot password?
+                        </button>
+                    </div>
+                    <div class="relative mt-1.5">
+                        <input id="loginPassword" type="password" required minlength="6"
+                            placeholder="Enter your password"
+                            class="w-full border border-stone-300 rounded-xl px-3 py-2.5 pr-16 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500" />
+                        <button type="button" data-toggle="loginPassword"
+                            class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-medium text-stone-500 hover:text-stone-800 px-1.5 py-1">
+                            Show
+                        </button>
+                    </div>
+                </label>
+
+                <button id="loginSubmit" type="submit"
+                    class="pb-btn w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold py-3 rounded-xl shadow-sm text-sm">
+                    Sign In
+                </button>
+            </form>
+
+            <!-- REGISTRATION FORM -->
+            <form id="registerForm" class="auth-panel hidden space-y-3.5">
+                <div>
+                    <h2 class="text-lg font-bold text-stone-900">Create your account</h2>
+                    <p class="text-xs text-stone-500 mt-0.5">Save your hostel zone and unlock weekly/monthly meal
+                        passes.</p>
+                </div>
+
+                <label class="block text-sm">
+                    <span class="text-stone-700 font-medium">Full Name</span>
+                    <input id="regName" type="text" required placeholder="e.g. Chidi Okafor"
+                        class="mt-1 w-full border border-stone-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500" />
+                </label>
+
+                <label class="block text-sm">
+                    <span class="text-stone-700 font-medium">WhatsApp Number</span>
+                    <input id="regPhone" type="tel" required placeholder="e.g. 08031234567"
+                        class="mt-1 w-full border border-stone-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500" />
+                </label>
+
+                <label class="block text-sm">
+                    <span class="text-stone-700 font-medium">Default Delivery Zone</span>
+                    <select id="regZone"
+                        class="mt-1 w-full border border-stone-300 rounded-xl px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500">
+                        <option value="Hostel B / C (RSU)">Hostel B / C (RSU) — ₦300</option>
+                        <option value="Hostel F / Ndoki (RSU)">Hostel F / Ndoki (RSU) — ₦400</option>
+                        <option value="Nkpolu / Mile 3">Nkpolu / Mile 3 — ₦800</option>
+                        <option value="GRA / Aba Road (PH)">GRA / Aba Road (PH) — ₦1,500</option>
+                    </select>
+                </label>
+
+                <label class="block text-sm">
+                    <span class="text-stone-700 font-medium">Email Address</span>
+                    <input id="regEmail" type="email" required placeholder="you@example.com"
+                        class="mt-1 w-full border border-stone-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500" />
+                </label>
+
+                <label class="block text-sm">
+                    <span class="text-stone-700 font-medium">Password</span>
+                    <div class="relative mt-1">
+                        <input id="regPassword" type="password" required minlength="6"
+                            placeholder="At least 6 characters"
+                            class="w-full border border-stone-300 rounded-xl px-3 py-2.5 pr-16 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500" />
+                        <button type="button" data-toggle="regPassword"
+                            class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-medium text-stone-500 hover:text-stone-800 px-1.5 py-1">
+                            Show
+                        </button>
+                    </div>
+                </label>
+
+                <button id="regSubmit" type="submit"
+                    class="pb-btn w-full bg-stone-900 hover:bg-stone-800 text-white font-semibold py-3 rounded-xl shadow-sm text-sm">
+                    Create Prime Bites Account
+                </button>
+            </form>
+
+        </div>
+    </main>
+
+    <footer class="text-center text-xs text-stone-400 py-5 px-4">
+        Prime Bites • Rivers State University &amp; Port Harcourt
+    </footer>
+
+    <script>
+        // 1. Replace with your actual Supabase project credentials when going live
+        const SUPABASE_URL = "YOUR_SUPABASE_URL";
+        const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+        const isConfigured = SUPABASE_URL.startsWith("https://");
+        const sb = isConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+        // UI Elements
+        const tabLoginBtn = document.getElementById("tabLoginBtn");
+        const tabRegisterBtn = document.getElementById("tabRegisterBtn");
+        const loginForm = document.getElementById("loginForm");
+        const registerForm = document.getElementById("registerForm");
+        const alertBox = document.getElementById("authAlert");
+
+        function showAlert(message, type = "info") {
+            const styles = {
+                error: "bg-red-50 border-red-200 text-red-700",
+                success: "bg-emerald-50 border-emerald-200 text-emerald-700",
+                info: "bg-amber-50 border-amber-200 text-amber-800"
+            };
+            alertBox.className = `text-xs rounded-xl px-3.5 py-2.5 border ${styles[type] || styles.info}`;
+            alertBox.textContent = message;
+        }
+
+        function clearAlert() {
+            alertBox.className = "hidden";
+        }
+
+        function switchTab(mode) {
+            clearAlert();
+            const isLogin = mode === "login";
+            loginForm.classList.toggle("hidden", !isLogin);
+            registerForm.classList.toggle("hidden", isLogin);
+
+            tabLoginBtn.className = isLogin
+                ? "pb-btn py-2 text-sm font-semibold rounded-lg bg-white text-stone-900 shadow-sm"
+                : "pb-btn py-2 text-sm font-medium rounded-lg text-stone-600 hover:text-stone-900";
+            tabRegisterBtn.className = !isLogin
+                ? "pb-btn py-2 text-sm font-semibold rounded-lg bg-white text-stone-900 shadow-sm"
+                : "pb-btn py-2 text-sm font-medium rounded-lg text-stone-600 hover:text-stone-900";
+        }
+
+        tabLoginBtn.addEventListener("click", () => switchTab("login"));
+        tabRegisterBtn.addEventListener("click", () => switchTab("register"));
+
+        // Show / Hide password toggles
+        document.querySelectorAll("[data-toggle]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const input = document.getElementById(btn.dataset.toggle);
+                const isHidden = input.type === "password";
+                input.type = isHidden ? "text" : "password";
+                btn.textContent = isHidden ? "Hide" : "Show";
+            });
+        });
+
+        // Helper: normalize Nigerian phone (080... -> 23480...)
+        function normalizeNgPhone(raw) {
+            const digits = raw.replace(/\D/g, "");
+            if (digits.startsWith("0") && digits.length === 11) return "234" + digits.slice(1);
+            return digits;
+        }
+
+        // LOGIN handler
+        loginForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            clearAlert();
+            const btn = document.getElementById("loginSubmit");
+            const email = document.getElementById("loginEmail").value.trim();
+            const password = document.getElementById("loginPassword").value;
+
+            btn.disabled = true;
+            btn.textContent = "Signing in...";
+
+            try {
+                if (!isConfigured) {
+                    showAlert("Demo mode: Supabase keys not added yet. Signed in locally.", "info");
+                    localStorage.setItem("pb_demo_user", JSON.stringify({ email }));
+                    setTimeout(() => (window.location.href = "index.html"), 900);
+                    return;
+                }
+
+                const { error } = await sb.auth.signInWithPassword({ email, password });
+                if (error) throw error;
+
+                showAlert("Signed in! Redirecting to menu...", "success");
+                setTimeout(() => (window.location.href = "index.html"), 600);
+            } catch (err) {
+                showAlert(err.message || "Could not sign in. Check your email and password.", "error");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Sign In";
+            }
+        });
+
+        // REGISTER handler
+        registerForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            clearAlert();
+            const btn = document.getElementById("regSubmit");
+            const fullName = document.getElementById("regName").value.trim();
+            const phone = normalizeNgPhone(document.getElementById("regPhone").value.trim());
+            const defaultZone = document.getElementById("regZone").value;
+            const email = document.getElementById("regEmail").value.trim();
+            const password = document.getElementById("regPassword").value;
+
+            btn.disabled = true;
+            btn.textContent = "Creating account...";
+
+            try {
+                if (!isConfigured) {
+                    showAlert("Demo mode: Account created locally! Redirecting...", "info");
+                    localStorage.setItem("pb_demo_user", JSON.stringify({ fullName, phone, defaultZone, email }));
+                    setTimeout(() => (window.location.href = "index.html"), 900);
+                    return;
+                }
+
+                const { data, error } = await sb.auth.signUp({
+                    email,
+                    password,
+                    options: {
+                        data: { full_name: fullName, phone, default_zone: defaultZone }
+                    }
+                });
+                if (error) throw error;
+
+                showAlert(
+                    data.session
+                        ? "Account created! Taking you to Prime Bites..."
+                        : "Account created! Check your email to confirm, then sign in.",
+                    "success"
+                );
+                if (data.session) setTimeout(() => (window.location.href = "index.html"), 800);
+            } catch (err) {
+                showAlert(err.message || "Registration failed. Please try again.", "error");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Create Prime Bites Account";
+            }
+        });
+
+        // Password reset
+        document.getElementById("forgotBtn").addEventListener("click", async () => {
+            const email = document.getElementById("loginEmail").value.trim();
+            if (!email) {
+                showAlert("Enter your email address above first, then click Forgot password.", "info");
+                return;
+            }
+            if (!isConfigured) {
+                showAlert("Demo mode: Password reset emails work once Supabase is connected.", "info");
+                return;
+            }
+            const { error } = await sb.auth.resetPasswordForEmail(email, {
+                redirectTo: `${window.location.origin}/auth.html`
+            });
+            showAlert(error ? error.message : "Password reset link sent to your email.", error ? "error" : "success");
+        });
+    </script>
+</body>
+
+</html>
