@@ -7,6 +7,8 @@
     <title>Pryme Bite — RSU Campus & Port Harcourt Delivery</title>
     <link rel="manifest" href="/manifest.json"/>
     <meta name="theme-color" content="#d97706" /> 
+    <link rel="icon" type="image/png" href="/icons/logo.png" />
+    <link rel="apple-touch-icon" href="/icons/logo.png" />
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
@@ -83,12 +85,13 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
             <!-- Brand Logo -->
             <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('order')">
-                <div
-                    class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-amber-500 flex items-center justify-center text-white shadow-md shadow-brand-500/20">
-                    <i data-lucide="flame" class="w-6 h-6"></i>
-                </div>
+                
                 <div>
-                    <h1 class="text-lg font-extrabold tracking-tight text-slate-900 leading-none">Pryme Bite</h1>
+                    <a href="/index.html" class="flex items-center gap-2.5">
+                        <img src="/icons/logo.png" alt="Pryme Bite Logo"
+                            class="h-10 w-10 rounded-full object-cover bg-black ring-2 ring-amber-500/40" />
+                        <span class="font-bold text-lg tracking-tight">Pryme Bite</span>
+                    </a>
                     <p class="text-[11px] font-medium text-slate-500 mt-0.5">RSU Campus &amp; Port Harcourt Delivery</p>
                 </div>
             </div>

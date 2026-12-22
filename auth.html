@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#d97706" />
     <title>Sign In — Pryme Bite</title>
+    <link rel="icon" type="image/png" href="/icons/logo.png" />
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Supabase JS Client (swap URL & ANON KEY below when going live) -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -52,9 +53,14 @@
     <!-- Main Auth Card -->
     <main class="flex-1 flex items-center justify-center px-4 py-10">
         <div class="w-full max-w-md bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-5">
+            <div class="flex flex-col items-center mb-5">
+                <img src="/icons/logo.png" alt="Pryme Bite Logo"
+                    class="h-24 w-24 rounded-full object-cover bg-black ring-2 ring-green-500/40 shadow-md" />
+            </div>
 
             <!-- Mode Switcher Tabs -->
             <div class="grid grid-cols-2 gap-1.5 bg-stone-100 p-1 rounded-xl">
+                
                 <button id="tabLoginBtn" type="button"
                     class="pb-btn py-2 text-sm font-semibold rounded-lg bg-white text-stone-900 shadow-sm">
                     Login
@@ -269,7 +275,7 @@
                 if (error) throw error;
 
                 showAlert("Signed in! Redirecting to menu...", "success");
-                finishAuthRedirect(900)/finishAuthRedirect(600);
+                ffinishAuthRedirect(600);
             } catch (err) {
                 showAlert(err.message || "Could not sign in. Check your email and password.", "error");
             } finally {
